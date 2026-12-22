@@ -87,6 +87,110 @@ Tecnicas para fazer com que o modelo faça o que queremos é chamada de engenhar
 A IA agiliza a entrega de demandas em produção. Fica a decisão de construir seu próprio modelo ou usar um que já existe.
 
 ### Dos modelos de fundação à engenharia de IA
+Porque começamos a falar de engenharia de IA somente agora?
 
-Parei na página 30
+1. Recursos de IA de uso geral
+2. Aumento dos investimentos em IA
+3. Baixa barreira de entrada para a construção de aplicações de IA
+
+- Porque o termo engenharia de IA?
+    - Porque a maioria das pessoas que trabalham com IA utilizam esse termo
+
+### Casos de uso dos modelos de fundação
+Pode ser dividida em três partes:
+- Experiência do cliente
+- Produtividade do funcionário
+- Otimização de processos
+
+A IA deve ser utilizada quando ela consegue agilizar um trabalho em pelo menos 50%. Empresas preferem utilizar a IA internamente do que usar externamente. É interessante ver que o maior caso de uso da IA é em redes sociais.
+
+### Codificação
+Muito comum a utilização de IA na programação. Exemplos:
+- Extração de dados
+- Conversão de inglês para código
+- Imagem gera código
+- Conversão de um framework para outro
+- Documentação
+- Testes
+- Mensagens de commit
+
+A IA vai acabar substituindo o desenvolvedor com o tempo. Por enquanto ela é melhor com tarefas de frontend do que com tarefas de backend. Ela ainda tem dificuldade em fazer tarefas muito complexas.
+
+### Produção de imagem e video
+A maioria dos aplicativos já tem IA. Propagandas e videos de promoções utilizam IA para deixar a qualidade melhor.
+
+### Escrita
+Na escrita sempre foi utilizado no auto complete. Escritores também já utilizam IA para criar suas histórias. Tudo que tem relação com criar texto está utilizando IA. A parte ruim é que o conteúdo que está sendo gerado por IA será consumido por IA e isso pode atrapalhar na evolução da IA.
+
+### Educação
+Os estudantes utilizavam a IA para fazer trabalhos. Foi banido por um tempo mas voltou depois para ajudar a aprender mais rápido. Muitas empresas estão perdendo suas receitas pois as pessoas estão usando IA para fazer a mesma coisa.
+
+### Bots de conversa
+Bots de namoro. Simulação de uma sociedade. Suporte ao cliente. NPCs de jogos agora tem mais inteligencia por causa da IA.
+
+### Agregação de informações
+Resumos de textos. Pode ser usado para entender qual funcionalidade está sendo mais usada. Ganhar vantagem sobre um cliente ou concorrente.
+
+### Organização de dados
+Adicionar legenda em fotos e videos. Caso não seja encontrada uma imagem numa pesquisa ela pode ser gerada. Estimado 12,81 bilhões de dolares até 2030.
+
+### Automação de fluxo de trabalho
+Tudo que for possível ser automatizado será automatizado. 
+
+### Planejando aplicações de IA
+É fácil fazer um aplicativo com IA. O dificil é gerar renda com esse aplicativo.
+
+### Avaliação do caso de uso
+Porque construir uma aplicação?
+
+1. Se não fizer, concorrentes podem tornar obsoleto
+2. Se não fizer, perde oportunidade de ganhar mais
+3. Ainda não tem certeza mas não quer ficar para tras
+
+### Papel da IA e dos humanos na aplicação
+Pontos chave:
+- Crítico ou complementar
+- Reativo ou proativo
+- Dinâmico ou estatico
+
+Papel dos humanos:
+- Utilizar IA para dar uma resposta
+- IA faz tarefas simples e o humano tarefas complexas
+- IA responde todas solicitações sem interferencia humana
+
+Se 95% das respostas da IA atendem as necessidades de quem está requisitando então não precisa de um humano ajudando a IA.
+
+### Defensibilidade do produto de IA
+Se é fácil de fazer quer dizer que qualquer um pode fazer. O valor de um software está em três pontos. Tecnologia, dados e distribuição. Produtos pequenos podem ser parte de um produto grande.
+
+### Definindo expectativas
+Você precisa definir o que a IA irá resolver e quais são os criterios que serão validados para verificar se ela está gerando o resultado esperado ou não.
+
+### Planejamento de etapas
+É melhor automatizar 30% do que esperar a IA evoluir para automatizar 60%. Um software pode ser feito num final de semana mas um produto pode demorar anos para ser desenvolvido.
+
+### Manutenção
+O custo de raciocinio da IA cai ao passar do tempo. Tem que sempre ficar alerta entre fazer sua própria IA e usar a IA de outras empresas. Um país pode bloquear a utilização de uma IA também. Ao utilizar IA você pode perder a propriedade intelectual daquele produto.
+
+### Stack da engenharia de IA
+IA gerou muito hype e medo de ficar de fora. Isso criou cargos em empresas especificos para trabalhar com IA.
+
+### As três camadas da stack de IA
+Existem três camadas:
+- Desenvolvimento de aplicações
+- Desenvolvimento de modelos
+- Infraestrutura
+
+Github tem 920 repositorios com mais de 500 estrelas feitos com IA em 2024. Nas empresas ainda é necessário que o que for feito com IA seja validado para ter certeza que está seguindo um caminho correto.
+
+### Engenharia de IA versus engenharia de ML
+As diferenças são:
+
+1. ML foca em treinamento, IA foca em utilização
+2. IA consome mais recursos porque precisa de contexto grande.
+3. A avaliação na engenharia de IA é mais complexa
+
+### Desenvolvimento de modelos
+
+Parei na página 56
 
