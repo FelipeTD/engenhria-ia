@@ -291,5 +291,107 @@ Escala inversa é o que foi descoberto quando fizeram modelos com mais dados e m
 2. Quanto maior mais capacidade computacional é exigida
 3. Computação custa caro
 
-Parei na página 86
+Um modelo computacionalmente ótimo é um modelo que consegue o melhor desempenho dado um orçamento fixo. O número de tokens de treinamento tem que ser 20 vezes o tamanho do modelo.
+
+O custo para atingir um determinado desempenho está diminuindo com o tempo. Quanto mais perto de 100% de precisão mais caro ele fica. 
+
+### Extrapolação da escala
+Um parametro pode ser aprendido durante o treinamento. Um hiperparametro é colocado pelo usuário ao configurar o modelo. São utilizados modelos menores para teste e depois pegam os melhores hiperparametros para colocar em modelos grandes. 
+
+### Gargalos de escala
+Quantidade de dados e energia eletrica. Tudo que você colocou na internet já foi consumido por uma IA. Um modelo que pegou uma postagem que foi excluida consegue fornecer esses dados para as pessoas sem o seu consentimento. Se os dados que forem utilizados para o treinamento são dados gerados pela IA isso pode afetar na qualidade dos modelos futuros.
+
+Quando os dados publicos acabarem, os melhores modelos irão utilizar dados proprietários para melhorar seus modelos. Os treinamentos de modelos de IA vai fazer o custo da energia subir no mundo todo. 
+
+### Pós-treinamento
+Fazer com que a IA responda de forma a ser uma conversa. Colocar restrições para respostas graves envolvendo coisas que seres humanos acham erradas. O SFT melhora a parte da conversa. Para a parte humana utiliza RL, RHLF, DPO e RLAIF.
+
+2% é pós-treinamento e 98% é pré-treinamento. Pré-treinamento pode ser considera a criação de um monstro. Esse monstro é submetido a um controle de qualidade. No final se coloca um rosto bonito no monstro para que ele consiga interagir com o usuário.
+
+### Ajuste fino supervisionado
+Uma pergunta pode ser respondida de três formas. Com outra pergunta, perguntas complementares e respondendo a pergunta. A IA é incentivada a realmente responder a pergunta. Para aprender precisamos de bons professores, para a IA aprender ela precisa de bons rotuladores.
+
+### Ajuste fino de preferências
+Com grandes poderes vem grandes responsabilidades. Responder questões que tem várias opiniões é um desafio para uma IA. Para tentar tratar esses problemas é utilizado o RLHF e o DPO. 
+
+### Modelo de recompensa
+Pode ser por nota de 1 a 10 ou por resposta vencedora e resposta perdedora. O processo de duas respostas custa 3,5 dolares enquanto escrevem respostas custa 25 dolares.
+
+### Ajuste fino utilizando o modelo de recompensa (MR)
+O ajuste fino baseado em preferencias irá mudar com o tempo. Algumas empresas utilizam o melhor de N que será explicado.
+
+### Amostragem
+Toda resposta de IA é uma propabilidade
+
+### Aspectos básicos da amostragem
+Um exemplo é se um email tem 90% de chance de ser um spam e o modelo foi marcado para qualquer email com 50% ou mais esse email vai ser marcado como spam. Escolher sempre o resultado mais provavel é chamado de amostragem gananciosa. Isso torna o modelo chato.
+
+### Estrategias de amostragem
+Pode fazer com que a IA gere respostas mais relevantes.
+
+### Temperatura
+Se seguir um padrão de resposta comum vai gerar respostas comuns. A temperatura pode ser utilizada para gerar tokens mais raros ao inves de tokens comuns. A temperatura pode ser controlada para selecionar uma resposta ou outra. As respostas que os modelos conseguem não são disponibilizadas pois podem ser utilizadas para replicar os modelos.
+
+### Top-K
+Reduz o workload sem prejudicar a resposta. 
+
+### Top-P
+Conhecido como amostragem de núcleo. Permite uma seleção de valores mais dinamica.
+
+### Condição de parada
+Pode ser um limite de tokens ou uma palavra ou token especifico. Pode gerar respostas incompletas.
+
+### Computação em tempo de teste
+Ao inves de gerar uma resposta, o modelo gera várias respostas para ter mais chance de acertar. Essas respostas tem que ser variaveis tambem. É mais custoso pois gera mais respostas. 
+
+Um modelo de 10 milhões de parametros com verificador equivale a um modelo de 3 bilhões sem verificador. Para evitar latencia é sempre bom escolher a resposta mais comum. 
+
+### Saídas estruturadas
+
+1. As vezes a resposta precisa ser estrutura como por exemplo um texto pedindo um SQL para pesquisa no banco de dados
+2. Resposta para ser utilizado em aplicações. Se a aplicação precisa de um json, a resposta tem que ser um json no formato que a aplicação precisa
+
+Você pode usar várias formas para chegar nesse resultado. Prompting, pós-processamento, computação em tempo de teste, amostragem restrita e ajuste fino.
+
+### Prompting
+Você pede para a IA fazer a saida do jeito que você quer. Se for utilizado diretamente num sistema e der muitas respostas invalidas pode ficar caro demais.
+
+### Pos-processamento
+Funciona melhor quando a saída tem poucos erros para serem corrigidos e são sempre os mesmos erros.
+
+### Amostragem restrita
+A resposta tem que respeitar certas restrições. Essas restrições são bem especificas. Algumas pessoas são contra a utilização dessa abordagem.
+
+### Ajuste fino
+Utilizar exemplos para que a resposta siga o exemplo que foi utilizado. Também é chamada de transferencia baseada em caracteristicas. Com o tempo e a evolução dos modelos esses ajustes se tornaram menos necessários.
+
+### A natureza probabilistica da IA
+Uma mesma pergunta pode ter respostas diferentes. Isso pode gerar alucinação. 
+
+### Inconsistência
+
+1. Mesma entrada, saída diferente
+2. Entradas um pouco diferentes, saidas totalmente diferentes
+
+Para evitar isso pode armazenar a resposta em cache. Existem outras tecnicas também mas não é garantido que a alucinação não aconteça. 
+
+### Alucinação
+Não utilize a IA para levantar dados pois ela pode alucinar e gerar dados falsos. Não conseguimos entender a alucinação da IA porque não temos 100% de controle sobre o que ela faz e não entendemos como ela funciona. Isso é uma benção e uma maldição ao mesmo tempo.
+
+A primeira hipotese é que a IA não consegue diferenciar o que ela usa de dados para treinamento e o que ela gera. Uma suposição incorreta pode influenciar o modelo em outras respostas futuras. 
+
+A segunda hipotese é a incompatibilidade entre o que o modelo sabe e o rotulador. Punir o modelo por inventar respostas é uma boa abordagem para evitar alucinação.
+
+Colocar na pergunta que o modelo pode responder que não sabe ao inves de inventar também ajuda a evitar alucinação. É dificil identificar quando um modelo está alucinando mas as pessoas tem tentado para evitar respostas de alucinação.
+
+### Resumo
+Principais decisões para a construção de um modelo de fundação. Quanto mais dados melhor será a resposta mas se não tiver o dado no treinamento não tem como a IA responder. A escala de um modelo é definida por três parametros. Aumentar o tamanho de um modelo deixa ele melhor mas tem um limite. Termina falando sobre amostragem e propabilidade. 
+
+## Metodologia de avaliação
+
+Parei na pagina 122
+
+
+
+
 
