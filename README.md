@@ -191,6 +191,105 @@ As diferenças são:
 3. A avaliação na engenharia de IA é mais complexa
 
 ### Desenvolvimento de modelos
+Principais pontos:
+- Modelagem e treinamento
+- Engenharia de dataset
+- Otimização de inferência
 
-Parei na página 56
+Na parte de modelagem de treinamento não precisamos nos aprofundar para conseguir utilizar a IA mas é sempre um conhecimento valioso.
+
+Diferenças entre treinamento, pré-treinamento, ajuste fino e pós-treinamento
+- Treinamento sempre envolve a mudança dos pesos do modelo
+- Pré-treinamento é treinar um modelo a partir do zero
+- Ajuste fino é continuar treinando um modelo que já teve o seu pré-treinamento
+- Pós-treinamento é quando o treinamento é realizado pelos próprios desenvolvedores do modelo
+
+Engenharia de prompt é diferente de treinamento
+
+Engenharia de dataset seria a curadoria dos dados que serão utilizados num treinamento. Engenharia de ML utiliza dados tabulares enquanto os modelos de fundação utilizam dados não estruturados. 
+
+Otimização de inferência é tornam os dados mais rápidos e baratos. O objetivo é reduzir a latência das respostas até 100ms porque o usuário reclama da lentidão da IA. 
+
+### Desenvolvimento de aplicações
+Dividida em três partes
+- Avaliação
+- Engenharia de prompt
+- Interface de IA
+
+A avaliação visa mitigar riscos e identificar oportunidades. O processo normal da avaliação tem uma lista para um DE/PARA mas no caso de respostas abertas não tem como fazer isso pois as respostas são infinitas. 
+
+Na engenharia de prompt fazemos a IA ter comportamentos a partir da entrada. Não é importante ter somente uma boa pergunta mas também saber direcionar a IA para fazer o que queremos.
+
+Interface de IA é uma forma dos usuários interagirem com a IA. Antigamente somente empresas conseguiam colocar IA nos seus produtos mas agora com modelos de fundação qualquer pessoa pode colocar IA nos seus produtos. 
+
+### Engenharia de IA versus engenharia full-stack
+Antigamente IA era feita com python e agora está indo para o frontend com node. O pessoal do frontend consegue criar demos mais rápido que o pessoal do python. Quem consegue entregar mais rápido tem mais vantagem na era da IA.
+
+### Resumo
+O objetivo do capitulo era explicar como a IA surgiu e uma visão geral de como fazer aplicações com esses modelos de IA. Também falou se precisamos construir algo com IA. 
+
+## Capítulo 2 - Entendendo os modelos de fundação
+Não precisamos criar um do zero mas precisamos saber como eles funcionam. O capítulo vai focar em como é feito o levantamento de dados para o treinamento dos modelos. Os modelos tem que se adaptar as preferências humanas mas precisamos entender o que são preferências humanas.
+
+O conceito de amostragem é o mais subestimado da IA mas é um dos mais importantes.
+
+### Dados de treinamento
+É dificil pegar dados de treinamento com qualidade. A maioria das coisas que estão na internet são fake news e dados sem confiabilidade. As empresas fazem um filtro para melhorar a qualidade dos dados. É melhor treinar um modelo com poucos dados mas dados de qualidade do que pegar muitos dados com qualidade baixa.
+
+### Modelos multilingues
+Inglês é o idioma mais comum da internet com quase metade dos dados disponiveis. A IA funciona melhor em inglês por esse motivo. A dificuldade de uma linguagem também influencia no aprendizado da IA. A tradução das outras linguas para inglês e depois de volta para essa lingua não é boa porque pode ocorrer perda de informação no fluxo.
+
+Modelos podem ser mais lentos e mais caros para outras linguas sem ser o inglês. A linguagem escolhida pode deixar a utilização mais cara também por consumir mais tokens.
+
+### Modelos especificos de dominio
+Modelos de uso geral tem um desempenho melhor de acordo com os dados que foram utilizados para treinar eles. Dados que não estão disponiveis na internet tornam o treinamento especifico da IA mais caro. Então a IA consegue responder coisas simples pois existem dados simples de graça na internet. Já para coisas complexas ele não vai saber responder pois não teve esse tipo de dado no seu treinamento.
+
+### Modelagem
+É preciso decidir alguns parametros do modelo antes de realizar o seu treinamento para saber de antemão o que esperar do modelo.
+
+### Arquitetura do modelo
+A padrão era o Transformer que utiliza o mecanismo de atenção. 
+
+### Arquitetura transformer
+Foi criada a seq2seq em 2014 para melhorar o tradutor do google. Ela gera resultados a partir da entrada. Como é sequencial ela é lenta. Já a transformer resolve esses dois problemas com o mecanismo de atenção. A entrada pode ser processada asincrona mas a saída continua sequencial. 
+
+Transformer é dividida em duas etapas. Pré-processamento e decodificação. Mecanismo de atenção utiliza query ou consulta, uma chave e um valor. Esse mecanismo da valor para tokens e utiliza os de maior valor para gerar o próximo token.
+
+Quanto maior for a resposta mais dificil é de utilizar o transformer por causa do tamanho do contexto. A saída é feita juntando vários pedacinhos para gerar a resposta final.
+
+O mecanismo transformer utiliza vários blocos transformer em que cada bloco possui o módulo de atenção e o módulo MLP. Os principais valores de um modelo transformer são:
+- Dimensão do modelo
+- Número de blocos
+- Dimensão da camada feedfoward
+- Tamanho do vocabulario
+
+### Outras arquiteturas de modelo
+seq2seq fez sucesso durante 4 anos (2014 a 2018). GANs de 2014 a 2019. Transformer está desde 2017 até hoje. Um modelo popular atualmente é o RWKV onde ele não tem limite de contexto mas não garante bom desempenho. SSMs foi introduzido em 2021 com:
+- S4 para tornar o SSM mais eficiente
+- H3 que é semelhante ao mecanismo de atenção só que melhor
+- Mamba escala o SSM para 3 bilhões de parametros
+- Jamba intercala o mamba com transformer para escalar ainda mais o SSM
+
+Se algum dia o transformer for superado algumas coisas do livro podem cair por terra mas mesmo assim vários conceitos ainda serão utilizados pela nova arquitetura.
+
+### Tamanho do modelo
+Quanto maior a quantidade de parametros melhor é o aprendizado de um modelo. Modelos esparsos são modelos com muitos zeros que ocupam muito espaço mas exigem menos computação que um modelo denso. Se os dados que forem utilizados para o treinamento forem repetidos não adianta nada ter muitos parametros. Os LLMs utilizam trilhões de tokens para realizar seus treinamentos.
+
+O número de tokens de um dataset não é igual ao número de tokens de treinamento. Se um dataset tem 1 trilhão de tokens mas o modelo passa por ele duas vezes quer dizer que o número de tokens de treinamento foi de 2 trilhões. Quantidade, qualidade e diversidade são as palavras chave para um bom dataset.
+
+FLOP é uma unidade de medida melhor para os modelos. Eles medem o requisito de computação para uma tarefa. 
+
+Três valores representam a escala de um modelo:
+- Número de parametros
+- Número de tokens que foram utilizados no treinamento
+- Número de FLOPs
+
+Escala inversa é o que foi descoberto quando fizeram modelos com mais dados e mais tempo de treinamento descobrindo que os modelos ficavam obcecados pelos dados e geravam valor moral próprio e desejo de não serem desligados. 
+
+### Lei da escala: construindo modelos computacionalmente ótimos
+1. Desempenho depende de tamanho
+2. Quanto maior mais capacidade computacional é exigida
+3. Computação custa caro
+
+Parei na página 86
 
