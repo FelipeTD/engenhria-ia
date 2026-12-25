@@ -387,9 +387,100 @@ Colocar na pergunta que o modelo pode responder que não sabe ao inves de invent
 ### Resumo
 Principais decisões para a construção de um modelo de fundação. Quanto mais dados melhor será a resposta mas se não tiver o dado no treinamento não tem como a IA responder. A escala de um modelo é definida por três parametros. Aumentar o tamanho de um modelo deixa ele melhor mas tem um limite. Termina falando sobre amostragem e propabilidade. 
 
-## Metodologia de avaliação
+## Capitulo 3 - Metodologia de avaliação
+A IA pode fazer muita coisa errada como incentivar suicidio, inventar provas falsas e dar informações falsas. A avalição é tão importante que tem dois capitulos sobre ela. Objetivo é mitigar riscos e ver oportunidades. Por ser dificil avaliar as pessoas acabam utilizando modelos que outras pessoas falam bem. Avaliadores humanos continuam sendo necessários na construção dos modelos.
 
-Parei na pagina 122
+### Desafios na avaliação dos modelos de fundação
+A evolução dos modelos na parte de avaliação é como um modelo simples fosse avaliar uma conta de um estudante do primario e um modelo complexo de um estudante de doutorado. Perguntas abertas podem ter infinitas respostas enquanto perguntas fechadas tem um limite de respostas. Sem os dados sobre o modelo, a única forma de avaliar ele é com as saídas que ele fornece.
+
+Os modelos de avaliação que estão sendo utilizados estão chegando em 100% com muita rapidez e isso dificulta avaliar novos modelos. Os estudos sobre avaliação cresceram de 2 para 35 por mês. A maioria dos estudos é para melhorar os algoritmos e não para melhorar a avaliação.
+
+### Entendendo as metricas de modelagem de linguagem
+As metricas utilizam entropia cruzada ou a perplexidade. Quanto mais o modelo aprender menor será a entropia cruzada. Esse capitulo vai ter muita matematica.
+
+### Entropia
+Mede quantas informações um token carrega. Uma entropia maior precisa de mais espaço para armazenar as informações. Um modelo com entropia menor é mais fácil de prever.
+
+### Entropia cruzada
+Depende de duas qualidades:
+
+1. Previsibilidade dos dados
+2. Diferença entre distribuição capturada e distribuição real dos dados
+
+### Bits-por-caractere e bits-por-byte
+BPC é Bits Por Caractere. Um padrão melhor é BPB Bits Por Byte. Um modelo com 3,43 BPB consegue compactar um byte (8 bits) na metade. 
+
+### Perplexidade
+Exponencial da entropia com a entropia cruzada. PPL. Indica a incerteza de uma previsão. 
+
+### Interpretação e casos de uso da perplexidade
+As metricas são baixas quando um modelo consegue prever o que vai acontecer. A perplexidade é maior quando tem mais incerteza. 
+- Dados estruturados menor perplexidade
+- Vocabulario maior, perplexidade maior
+- Contexto maior, perplexidade menor
+
+As empresas pararam de relatar a perplexidade de seus modelos. A perplexidade é maior em textos imprevisiveis. 
+
+### Avaliação exata
+Existe diferença entre uma resposta objetiva de uma resposta subjetiva. A IA como juiz é subjetiva. O foco vai ser em avaliações abertas ou subjetivas.
+
+### Exatidão funcional
+Tem que validar se o que foi pedido foi atendido. Essa validação já era bem utilizadas nos testes unitários. Bots de games também podem ser avaliados de acordo com a pontuação que eles conseguem. Na IA você pode pedir para economizar energia e validar se realmente foi economizado.
+
+### Medições de similaridade em relação a dados de referência
+A avaliação pode ser feita por dados de referência por exemplo para tradução de um texto de uma linguagem para outra. As respostas de exemplo são chamadas de verdades fundamentais ou respostas canonicas. A resposta não precisa ser igual mas precisa ser semelhante. A validação da semelhança pode ser feita de quatro formas:
+
+1. Avaliador 
+2. Correspondencia exata
+3. Similaridade lexica
+4. Similaridade semantica
+
+### Correspondencia exata
+Tem que ser igual a resposta de referencia. Pode conter coisas a mais mas tem que ter a resposta de referencia. 
+
+### Similaridade lexica
+Divide a resposta em tokens e valida se os tokens são iguais aos tokens da resposta de referencia. A resposta que tiver maior porcentagem parecida com a resposta de referencia ganha. Tem como medir por operação também. As operações são adição, exclusão e substituição. A resposta que gastar menos operações é a resposta que ganha. Tem a similaridade por n-gramas que ao inves de considerar somente o token ele considera a sequencia de tokens. 
+
+A desvantagem desse modelo de avaliação é que se uma resposta correta não estiver no banco de dados, o desempenho pode ser calculado de forma incorreta. Outra desvantagem é se o banco de dados possuir respostas incorretas, o que vai prejudicar no desempenho do modelo.
+
+### Similaridade semantica
+Faz a avaliação de acordo com a semantica que seria coisas iguais ditas de forma diferente. Embedding transforma a semantica num numero para fazer a avaliação. Essa avaliação é considerada subjetiva. Não precisa de tantos dados de referencia. A confiabilidade depende do algoritmo de embedding. 
+
+### Introdução ao embedding
+É uma representação numerica visando capturar o significado dos dados originais. Para validar os numeros gerados temos que comparar frases semelhantes para ver se tem o embedding parecido. MTEB é um dos modelos que avalia isso. 
+
+Um desafio é criar embeddings de texto, imagem e audio. Mesmo sendo coisas diferentes o embedding tem que ser semelhante. O objetivo é que embedding semelhantes ficam mais pertos um dos outros do que embeddings que não tem relação entre si. Isso pode ser usado para usar texto para pesquisar imagens.
+
+### IA como juiz
+Começou em 2020 com o GPT-3. É a IA julgando o que é certo e errado. 
+
+### Por que a IA como juiz?
+Rápidos, fáceis de usar e mais baratos que humanos. O consenso entre IA e humanos atingiu 85%, o que é maior que o consenso entre humanos que é 81%. A IA consegue explicar a sua decisão também. Isso ajuda a entender como a IA chegou naquela resposta. 
+
+### Como usar a IA como juiz?
+1. Avaliar a qualidade da resposta, de acordo com a pergunta
+2. Comparar a resposta dada com a resposta de referência
+3. Comparar duas respostas geradas para ver qual que é a melhor
+
+Não existe um padrão nos criterios que cada IA utiliza para ver se uma resposta é boa. Prompts com exemplos tem melhor desempenho. 
+
+### Limitações da IA como juiz
+Aumenta a latencia e o custo da aplicação. Ser utilizada somente quando não tem outra maneira de avaliar o sistema. 
+
+### Inconsistencia
+Colocar exemplos pode diminuir a inconsistencia mas deixa mais caro. Pode chegar a deixa 4 vezes mais caro do que fazer a pergunta normalmente.
+
+### Ambiguidade nos criterios
+A aplicação evolui mas a forma como ele é avaliada tem que permanecer fixa. Se você usar IA para avaliar a IA, o modelo de avaliação vai evoluir também. Isso pode afetar na avaliação. Se os modelos de avaliação mudarem não tem como dizer que quando seu modelo subiu de 90% para 92% realmente teve uma melhoria.
+
+### Aumento nos custos e latencia
+Quanto mais você querer avaliar a resposta mais caro e mais demorado será para ter essa resposta. Tem que ter um equilibrio entre custo e confiança. Mesmo assim a IA ainda é mais barata do que um avaliador humano. Se a aplicação tem um limite de tempo para responder e precisa de uma latência baixa também não é bom utilizar juizes de IA.
+
+### Vieses da IA como juiz
+
+Parei na pagina 150
+
+
 
 
 
