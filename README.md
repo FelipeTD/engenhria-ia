@@ -577,8 +577,130 @@ A IA assume um personagem que não existe na vida real. Tem duas finalidades:
 NPCs utilizam bastante roleplaying. Tem como validar se está funcionando validando o modelo de acordo com quem ele deveria encenar. Se for uma pessoa calada, da para validar de acordo com o quanto ele fala. 
 
 ### Custo e latencia
+Tem que ter um equilibrio entre custo e latencia. Metricas de latencia são o tempo até o primeiro token, tempo por token, tempo entre tokens e tempo por consulta. Latência alta é um incomodo mas não é impeditivo. Tem que analisar se faz sentido ter o proprio modelo ou usar um modelo. 
 
-Parei aqui na pagina 179
+### Seleção do modelo
+Encontre um modelo que atenda suas necessidades. A partir disso analise modelos nessa escala para ver se consegue diminuir o custo e manter a entrega.
+
+### Fluxo de trabalho de seleção de modelos
+Possui 4 etapas:
+
+1. Exclua modelos por filtragem
+2. Use informações publicas que atendam objetivos de qualidade, latencia e custo
+3. Faça testes usando pipeline de avaliação
+4. Monitore continuamente
+
+É interessante ter seu proprio pipeline de avaliação pois os do mercado não são confiaveis.
+
+### Construir versus comprar o modelo
+Nenhuma empresa vai treinar do zero um modelo de fundação
+
+### Open Source, peso aberto e licenças de modelos
+Um modelo só é open source se os dados de treinamento também forem abertos. Peso aberto é quando os dados de treinamento não são abertos. As licenças dos modelos são bens confusas e seria bom centralizar numa licensa só. Peso restrito é quando o modelo é aberto mas tem muitas restrições.
+
+### Modelos open source versus APIs de modelos
+Geralmente as empresas disponibilizam APIs mais fracas com codigo aberto e pedem pagamento para as melhores. Provedores de modelos utilizam seus modelos como vantagem competitiva. Provedores de API utilizam suas APIs como vantagem competitiva. 
+
+Os pontos que devemos considerar para hospedar um modelo ou usar uma API:
+
+1. Privacidade de dados
+2. Linhagem dos dados
+3. Desempenho
+4. Funcionalidade
+5. Custos
+6. Controle
+7. Implantação no proprio dispositivo
+
+Na privacidade de dados as empresas tem muito medo dos seus dados serem vazados e serem utilizados contra a empresa. Os modelos podem memorizar os dados que estão sendo utilizados para treinamento. Isso pode ser vazado ou usado contra as pessoas. 
+
+Na linhagem de dados ou copyright existem várias questões como quanto foi pago para o treinamento que é uma informação que as empresas não deixam claro. Outra é que se um filme for feito com IA talvez o filme não seja da pessoa que fez o filme por questões de patente da IA. As empresas preferem utilizar dados de treinamento de empresas que tem contratos para evitar essas questões.
+
+Para desempenho modelos abertos estão chegando perto de modelos pagos. Geralmente se alguém consegue fazer um modelo melhor ele prefere utilizar para fazer dinheiro do que abrir o codigo dele.
+
+Para funcionalidade precisamos tomar cuidado com escalabilidade, chamada de função, saídas estruturadas e proteções nas saídas. 
+
+Em custo da API versus custo de engenharia temos que tomar cuidado entre o custo que estamos tendo com a API e o custo de engenharia para criar a nossa propria API. 
+
+Em controle, acesso e transparencia temos que open source você tem um maior controle sobre o que está sendo feito e pode customizar. A transparencia também é importante pois as vezes modelos são atualizados sem ninguém ficar sabendo afetando nos prompts. Outro problema é um modelo ser banido de um país não sendo mais possivel utilizar ele.
+
+Por ultimo, implantação em dispositivo, é quando você não tem internet no dispositivo ou quer que o modelo tenha acesso a todas as informações mas essas informações não podem sair do dispositivo. 
+
+### Navegue em benchmarks publicos
+Existem milhares de benchmarks publicos para avaliação de modelos de IA.
+
+### Seleção e agregação de benchmarks
+Geralmente é preciso usar vários e vários ficam de fora por questões de preço ou capacidade de processamento. Nem mesmo as empresas deixam claro porque escolheram os benchmarks. 
+
+Benchmarks correlacionados não são interessantes de serem deixados juntos numa avaliação porque podem exagerar os vieses. Você tem que usar um ranking de benchmarks para o objetivo que deseja alcançar.
+
+Quadros personalizados de lideres com benchmarks publicos deve sempre pegar os benchmarks mais recentes pois os antigos são saturados muito rapido. As pessoas afirmam as vezes que os modelos mais recentes estão piores e nem mesmo as empresas sabem dizer se eles são melhores ou piores.
+
+### Contaminação de dados com benchmarks publicos
+Também chamado de vazamento de dados e trapaça. Se os dados do benchmark estiverem nos dados de treinamento, o modelo já vai saber como responder e tirar uma avaliação alta. 
+
+Como acabar com a contaminação?
+- Sobreposição de n-gramas
+- Perplexidade
+
+É interessante entender quanto dos dados do benchmark está nos dados de treinamento mas as empresas não se interessam por essa fase. Uma parte dos dados do benchmark tem que ser privados para não gerar esse problema. Um benchmark publico ajuda a retirar os ruins mas não ajuda a escolher os melhores.
+
+### Projete seu pipeline de avaliação
+Como existe várias formas de ser feito vamos mostrar uma das formas
+
+### Etapa 1: Avalie todos os componentes de um sistema
+Por tarefa, por fase e por saída intermediaria. Pode fazer uma avaliação por referencia ou por acuracia. Pode fazer pela quantidade de fases para chegar na resposta. Pode fazer por uma resposta e a IA vai fazendo perguntas até chegar na resposta. A pergunta pode ser respondido somente com sim ou não.
+
+### Etapa 2: Crie uma diretriz de avaliação
+Tem que ser bem claro no objetivo. Se não tiver relação com o que queremos a IA não irá responder.
+
+### Defina criterios de avaliação
+Nem sempre uma resposta correta é uma boa resposta. Uma boa resposta pode ser avaliada em três criterios:
+
+1. Relevancia
+2. Consistencia factual
+3. Segurança
+
+### Crie rubricas de avaliação com exemplos
+É um sistema de avaliação como de 1 a 10 ou sim, não ou correto, incorreto, contraditorio. A rubrica é a explicação do porque a resposta recebeu aquela nota.
+
+### Vincule metricas de avaliação a metricas de negocios
+80% pode ser uma porcentagem boa ou ruim dependendo da tarefa que a IA irá executar. 
+
+### Etapa 3: Defina metodos e dados de avaliação
+Quais metodos serão utilizados para a avaliação.
+
+### Selecione metodos de avaliação
+Tem que usar mais de um metodo para garantir o desempenho de um modelo. Logprobs são muito bons para fazer a avaliação quando disponiveis. Metricas automaticas são boas mas quando possivel utilize também especialistas no assunto para a avaliação. 
+
+### Anote os dados da avaliação
+Esses dados podem ser utilizados posteriormente para ajuste fino. Dividir os dados pode ser importante para os casos abaixo:
+- Evitar possiveis vieses
+- Depuração
+- Melhorias na aplicação
+- Evitar o paradoxo de simpson
+
+A fatia pode ser em niveis de usuario, fontes de trafego, uso e muito mais. Os conjutos tem que ser uma quantidade boa para ser confiavel mas não tanto para não influenciar no custo. 
+
+Precisa de muitos testes para verificar se um novo prompt é realmente melhor que o prompt antigo. 
+
+### Analise seu pipeline de avaliação
+Melhora a confiabilidade e a eficiencia. Algumas perguntas sobre a qualidade da pipeline:
+- Está fornecendo sinais certos?
+- Nivel de confiabilidade
+- As metricas estão correlacionadas?
+- Quanto custo e quanto de latencia adiciona?
+
+### Itere
+Sempre que as coisas mudarem o pipeline também tem que mudar. Não pode mudar tudo ou mudar sempre porque senão não vamos ter um ponto de confiança para as avaliações.
+
+### Resumo
+É um dos topicos mais dificeis sobre IA. Reduz riscos, identifica oportunidades de melhoria de desempenho, mede o progresso de benchmarks e poupa dores de cabeça futuras. O maior problema não é criar modelos novos mas sim selecionar modelos corretos para sua aplicação. 
+
+O capitulo focou nos criterios para fazer essa avaliação. Fluencia, coerencia e fidelidade. Vantagens e desvantagens entre hospedar modelo e API de modelo. Benchmarks publicos ajudam a descartar modelos ruins mas não ajudam a selecionar os modelos bons. No final explicou como aplicar tecnicas e criterios de avaliação.
+
+## Capitulo 5 - Engenharia de prompts
+
+
 
 
 
