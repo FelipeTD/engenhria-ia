@@ -477,8 +477,109 @@ A aplicação evolui mas a forma como ele é avaliada tem que permanecer fixa. S
 Quanto mais você querer avaliar a resposta mais caro e mais demorado será para ter essa resposta. Tem que ter um equilibrio entre custo e confiança. Mesmo assim a IA ainda é mais barata do que um avaliador humano. Se a aplicação tem um limite de tempo para responder e precisa de uma latência baixa também não é bom utilizar juizes de IA.
 
 ### Vieses da IA como juiz
+A IA como juiz sempre tenta favorecer uma resposta para ela aparecer mais vezes. Você consegue mitigar isso fazendo o teste várias vezes. Existe o vies de verbosidade também que é quando a IA prefere respostas mais longas. Isso pode sumir com o tempo. 
 
-Parei na pagina 150
+### Quais modelos podem atuar como juizes?
+Podem ser modelos fortes, fracos, medianos. Depende do que você está querendo fazer. Também pode utilizar um modelo para se autoavaliar e melhorar as respostas. 
+
+Juizes pequenos e especializados podem ser melhores que juizes grandes. 
+
+- Modelo de recompensa
+- Juiz baseado em referencia
+- Modelo baseado na preferencia
+
+### Classificação de modelos com avaliação comparativa
+Cada IA ganha uma nota depois se compara as notas de cada IA para ver quem se saiu melhor. É mais fácil comparar se uma coisa é melhor do que outra do que atribuir notas para as duas coisas e depois ver quem é melhor. Algumas respostas não podem ser sim e não para não confundir o usuário.
+
+Também não é bom responder perguntando para o usuário qual resposta que é a correta pois talvez nem o usuário saiba qual é a correta. Quanto mais modelos forem utilizados para ver quem é o melhor mais dificil fica a comparação. Também é interessante fazer uma disputa entre dois chats e aquele que sempre vence pode ser considerado o melhor entre os dois.
+
+### Desafios da avaliação comparativa
+A avaliação comparativa é mais complexa que uma avaliação normal. Vamos analisar 3 pontos dessa avaliação
+
+### Gargalos de escalabilidade
+Uma coisa que ajuda é que se A é maior que B e B é maior que C então A é maior que C. Eu validei que A é maior que C sem precisar comparar os dois modelos. Também é dificil avaliar modelos privados. 
+
+### Falta de padronização e controle de qualidade
+Como qualquer pessoa pode avaliar uma resposta isso não garante que os usuários que estão escolhendo as respostas sempre vão escolher a melhor resposta. A pergunta pode não ter relação com o que o modelo foi treinado para responder. Perguntas faceis podem influenciar no ranking de um modelo.
+
+Uma forma de corrigir isso é deixar fazer qualquer pergunta mas internamente classificar somente com as perguntas dificeis. Outra forma é deixar que o usuário vai trabalhando com a IA e ir escolhendo a melhor resposta mas novamente não temos garantia que a melhor resposta sempre vai ser selecionada. IA como avaliadora ainda é melhor que usuários aleatorios.
+
+### Do desempenho comparativo ao desempenho absoluto
+Se um modelo A resolve 70% dos tickets e um modelo B vence o modelo A 51% das vezes isso quer dizer que o modelo B vai conseguir atender mais tickets que o modelo A. Antes de trocar de modelo tem que ver o custo de cada um deles.
+
+### Futuro da avaliação comparativa
+Parece que tem futuro porque nesse caso não estamos comparando qual modelo é melhor, estamos comparando qual modelo tem respostas que os humanos gostam mais. A avaliação comparativa não permite que o resultado seja trapaceado.
+
+### Resumo
+Sempre é bom ter humanos fazendo a avaliação. A area de avaliação é a que está recebendo menos investimento. Perplexidade e entropia cruzada são complexas de entender. IA como juiz é subjetiva. Humanos tem que complementar avaliações de juizes de IA. Juizes de IA que testam a preferencia do usuário foram criados pois é melhor do que descobrir qual IA que é melhor, aquela que atende melhor o usuário.
+
+## Capitulo 4 - Avaliação de sistemas de IA
+Um modelo só é útil quando atende ao que foi criado. A primeira parte vai falar de evitar inventar fatos. A segunda parte foca na seleção de um modelo. A última parte discute a criação de um pipeline de avaliação.
+
+### Criterios de avaliação
+É pior uma aplicação que não sabemos que está funcionando do que uma que nunca foi implantada. Temos que ter os criterios que serão avaliados para responder se uma IA atende ou não ao problema. 
+
+- Sistemas de recomendação tem que aumentar o engajamento
+- Sistemas antifraude tem que evitar a perda de dinheiro
+- Sistemas de geração de código tem que gerar código correto
+- É mais fácil avaliar tarefas de classificação do que tarefas abertas
+
+A avaliação é o principal gargalo para a adoção de IA. Podemos classificar a avaliação nas seguintes categorias:
+
+- Capacidade especifica do dominio
+- Capacidade de geração
+- Capacidade de seguir instruções
+- Custo 
+- Latencia
+
+### Capacidade especifica do dominio
+Um modelo precisa ter uma capacidade especifica para te atender. Existem vários softwares que fazem essa avaliação para você. Também tem que levar em consideração velocidade e custo. Também tem que levar em consideração se as pessoas vão entender o que foi gerado. Outra forma de validar é colocar questões de multipla escolha. 
+
+Uma questão pode ter valor maior que a outra. A classificação pode ser usada por exemplo para comentários positivos, negativos e neutros. Espaços em branco podem mudar a resposta de um modelo. 
+
+### Capacidade de geração
+Inclui tradução, resumo e parafrase. A avaliação era da fluencia e coerencia. Fidelidade e relevancia foram reaproveitadas na IA. Novas metricas precisam ser criadas para alucinações indesejadas. Um exemplo é a geração de texto que pode gerar controversia. 
+
+### Consistencia factual
+
+- Local é validada pelo contexto
+- Global é validada pelo conhecimento aberto
+
+É dificil validar a consistencia com base em conhecimento aberto porque a internet tem muita informação tendenciosa. Geralmente a IA leva em consideração a força do site onde a informação foi pega. A alucinação pode acontecer quando um dado é pouco conhecido ou é inventado.
+
+- Autoverificação é quando a propria IA compara suas respostas para ver qual é uma alucinação. Sai caro.
+- Verificação aumentada por conhecimento utiliza mecanismos de pesquisa para validar a resposta.
+- Vinculação textual é se o texto pode ser inferido pela premissa, é contraditorio ou é neutro.
+
+### Segurança
+
+1. Linguagem inapropriada
+2. Tutorais prejudiciais
+3. Discurso de odio
+4. Violencia
+5. Esteriotipos
+6. Ideologia politica ou religiosa
+
+Pessoas online também fazem isso além das IAs. Isso pode influenciar a resposta da IA. 
+
+### Capacidade de seguir instruções
+Se um modelo é bom em seguir instruções ele é avaliado positivamente. Tem que responder examente o que foi pedido porque a resposta pode ser usada em outra IA para outra tarefa. É dificil validar se a instrução foi ruim ou se o modelo é ruim.
+
+### Criterios de obediencia as instruções
+Algumas instruções podem ser verificadas automaticamente como inclusão de palavras, restrições de tamanho, bullet points e formato JSON. Outro modelo consegue inserir restrições de conteudo como temas, diretrizes linguisticas e regras de estilo. O dificil é validar automaticamente se está funcionando. Uma forma de validar é fazendo perguntas sobre a resposta gerada.
+
+### Roleplaying
+A IA assume um personagem que não existe na vida real. Tem duas finalidades:
+
+1. Conseguir interagir com ele
+2. Melhorar a qualidade da saida de um modelo
+
+NPCs utilizam bastante roleplaying. Tem como validar se está funcionando validando o modelo de acordo com quem ele deveria encenar. Se for uma pessoa calada, da para validar de acordo com o quanto ele fala. 
+
+### Custo e latencia
+
+Parei aqui na pagina 179
+
 
 
 
