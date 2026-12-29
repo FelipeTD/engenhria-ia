@@ -824,8 +824,152 @@ Coloca o prompt nas ferramentas que estão integradas no modelo. Dois exemplos
 2. Injeção ativa é quando enviam um prompt para um agente para o agente executar o comando
 
 ### Extração de informações
+Como um modelo pode ser explorado:
+- Roubo de dados
+- Violação de privacidade
+- Infração de copyright
 
-Parei na pagina 240
+Existem formas de extrair essas informações via prompt. Se você pedir para um modelo repetir uma palavra infinitamente ele pode fornecer informações. Se um modelo memoriza mais ele fica aberto a esses tipos de ataque. 
+
+Podem ser colocados filtros para evitar que a resposta contenha esses dados. Alguns modelos bloqueiam perguntas com preenchimento de lacunas. É quase impossivel existir uma maneira automatica de detectar infração em direitos autorais na resposta do modelo. 
+
+### Defesas contra ataques de prompt
+Existem sistemas que ajudam a verificar se um modelo é seguro contra ataques. Advbench e PromptRobust. Existem Red Team para ajudar na segurança também. Taxa de violação e taxa de recusa falsa. 
+
+### Defesa ao nivel de modelo
+Os ataques podem ser evitados se o modelo seguir fielmente os prompts do sistema:
+
+1. Prompt do sistema
+2. Prompt do usuário
+3. Saídas do modelo
+4. Saídas da ferramenta
+
+Prioridades mais altas tem preferencia a prioridades mais baixas. A logica é o sistema entender a pergunta e responder com as opções que são licitas.
+
+### Defesa ao nivel de prompt
+Uma boa estrategia é repetir o comando no final do prompt. O problema é que deixa o prompt mais caro. 
+
+### Defesa ao nivel de sistema
+Uma boa defesa é executar numa máquina virtual fora de onde o modelo está. Comandos que podem impactar o sistema ou banco de dados devem ser aprovados por seres humanos. Pode ser inseridos filtros para responder somente a perguntas relacionadas ao que o chatbot foi criado para responder. Perguntas semelhantes podem ser um sinal de que o usuário está tentando quebrar o modelo.
+
+### Resumo
+Dizer o que o modelo deve fazer é engenharia de prompt. Engenharia de prompt é a forma do ser humano se comunicar com a IA. Ser claro com o prompt é a melhor maneira de conseguir boas respostas. Como os modelos seguem instruções eles podem ser atacados para seguir instruções erradas. Além de instruções, um contexto pode ajudar o modelo a dar uma resposta melhor.
+
+## Capitulo 6 - RAG e agentes
+Se falta contexto a chance da IA dar uma resposta errada aumenta. RAG usa a internet para melhorar a resposta. Agente usa API para melhorar a resposta. 
+
+### RAG
+Recupera informações de fontes externas. Utiliza o padrão recuperar depois gerar. Os dados não estão no modelo mas são utilizados para ter uma resposta melhor. Os dados que são buscados são somente da pergunta que foi feita. Algumas pessoas dizem que no futuro não será necessário RAG pois o contexto já vai ter tudo que precisa. Isso não parece verdade porque o contexto só aumenta com o tempo. Outra justificativa para continuar usando RAG é que modelos com contexto grande acabam se perdendo por ter informação demais.
+
+O RAG também ajuda no desempenho pois terá somente o que for necessário para responder a pergunta. A logica é melhorar o desempenho e aumentar o contexto e os dois se ajudam.
+
+### Arquitetura RAG
+Possui um recuperador e um gerador. O ajuste fino num sistema RAG pode melhorar o desempenho do sistema. O recuperador é o que define o sucesso do sistema. É melhor recuperar partes de um PDF do que o PDF inteiro para responder uma questão.
+
+### Algoritmos de recuperação
+A recuperação é algo centenario e é utilizada mesmo antes da IA nos mecanismos de busca por exemplo o Google. 
+
+### Recuperação esparsa versus densa
+Esparso é uma consulta com vários valores zero. Denso seria quando a maioria dos valores não é zero. 
+
+### Recuperação baseada em termos
+O jeito mais facil de achar algo é com palavras chave. Possui dois problemas:
+- A consulta pode ser muito grande
+- Prompts longo podem ter muitos termos
+
+Recuperação baseada em termos utiliza elasticsearch e BM25. Tokenização também é utilizada em consultas. 
+
+### Recuperação baseada em embeddings
+Utiliza mais o significado da palavra do que a palavra em si. Existem duas etapas na pesquisa sendo elas o modelo embedding e o recuperador. 
+
+Podem existir caches para reduzir a latencia na resposta. A indexação dos dados é importantes no embedding. k-NN funciona da seguinte forma:
+- Calcula se um embedding é igual ao outro
+- Classifica com base na pontuação
+- Retorna os vetores com pontuação mais alta
+
+Desenvolvedores não implementam busca vetorial eles só usam. Alguns algoritmos de busca vetorial:
+- LSH
+- HNSW
+- Quantização de produto
+- IVF
+- Annoy
+- SPTAG
+- FLANN
+
+### Comparando os algoritmos de recuperação
+Como tem muita historia é fácil de implementar os algoritmos na IA. Recuperação por termo geralmente é mais rapida que por embedding. Como é simples tem menos lugar para mexer e melhorar o desempenho. Como o embedding tem mais lugar para ser melhorado talvez fique melhor com o tempo.
+
+Precisão e recall do contexto são utilizados para avaliar o que foi recuperado. Veja a quantidade de documentos que foram recuperados e qual a porcentagem faz sentido para responder a pergunta. Para validar os embeddings que foram recuperados tem que analisar se estão perto do que precisa para responder a pergunta.
+
+A qualidade de um recuperador se baseia no quanto ele consegue melhorar uma resposta. Sempre fique de olho na latencia que foi adicionada no modelo. Outro cuidado que tem que ser tomado é o custo para gerar os embeddings. Termos só não ganha de embedding em desempenho. 
+
+O ANN-benchmarks utiliza quatro metricas para comparar algoritmos:
+
+1. Recall
+2. QPS
+3. Tempo de construção
+4. Tamanho do indice
+
+No RAG você tem que:
+
+1. Avaliar a qualidade de recuperação
+2. Avaliar as saídas finais do RAG
+3. Avaliar os embeddings
+
+### Combinando algoritmos de recuperação
+Os modelos utilizam uma busca hibrida. Um mais barato por termos seleciona alguns e depois um por embedding seleciona o melhor. Você pode buscar um termo e depois refinar esse termo de acordo com a pergunta. 
+
+### Otimização da recuperação
+Algumas taticas podem ajudar a recuperar documentos melhores
+- Chunking
+- Reclassificação
+- Reescrita
+- Recuperação contextual
+
+### Estrategia de chunking
+Seria dividir o documento em documentos menores. A mais simples é dividir por tamanho uniforme. Pode dividir por seções. Pode dividir por divisores como pergunta e resposta. 
+
+A divisão por tamanho pode deixar informações incompletas. O tamanho não pode exceder o limite do contexto do modelo. Pode dividir por tokens também. Cada modelo tem seu token de divisão e isso pode prejudicar ao usar outro modelo. O tamanho do bloco importa. 
+
+### Reclassificação
+Documentos podem ser reclassificados para diminuir a quantidade de documentos. Um modelo barato pega documentos e um mais cara seleciona os que fazem sentido. Outra forma é reclassificar por tempo. 
+
+### Reescrita de consultas
+Quando fazemos uma pergunta para o modelo e utilizamos a primeira pergunta como um resumo da segunda pergunta, o modelo precisa que a pergunta seja reformulada para conseguir responder. As perguntas podem ficar muito complexas e nesse caso é melhor o modelo responder que não entendeu a pergunta do que alucinar ou inventar respostas.
+
+### Recuperação contextual
+Aumenta o contexto para uma resposta melhor. Fatores chave para recuperação:
+- Mecanismos que suporta
+- Se for banco de dados vetorial, quais modelos de embedding suporta
+- O quanto é escalavel?
+- Tempo para indexar dados
+- Latencia em diferentes algoritmos
+- Solução gerenciada precisa saber estrutura de preços
+
+### RAG além dos textos
+Pode incluir dados multimodais e tabulares
+
+### RAG multimodal
+Pode ser texto, imagem, video, audio e outros materiais. O recuperador funciona da seguinte forma:
+
+1. Gera embeddings
+2. Dada uma consulta, gera seu embedding
+3. Procura tudo que esteja proximo a esse embedding
+
+### RAG com dados tabulares
+Procura informações que estão em tabelas para responder as perguntas. O fluxo de trabalho é o seguinte:
+
+1. Texto para SQL
+2. Execução de SQL
+3. Geração
+
+Se tiver muitas tabelas pode ser necessário uma etapa intermediario para selecionar as tabelas que serão utilizadas. 
+
+### Agentes
+
+Parei na pagina 270
+
+
 
 
 
