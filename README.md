@@ -966,8 +966,134 @@ Procura informações que estão em tabelas para responder as perguntas. O fluxo
 Se tiver muitas tabelas pode ser necessário uma etapa intermediario para selecionar as tabelas que serão utilizadas. 
 
 ### Agentes
+Objetivo final da IA. As possibilidades são infinitas e o valor é enorme. 
 
-Parei na pagina 270
+### Visão geral dos agentes
+Qualquer coisa que percebe um ambiente e age de acordo com ele. A ação que um agente pode tomar depende do meio que está inserido. 
+
+### Ferramentas
+Ferramentas externas dão mais capacidade para os agentes. Três categorias:
+- Aumento do conhecimento
+- Extensão da capacidade
+- Permitir atuar sobre seu ambiente
+
+### Aumento do conhecimento
+Quando a IA tem acesso a internet ela tem a informação atualizada e melhora suas respostas. Tem que tomar cuidado para não pegar conteudo repulsivo.
+
+### Extensão da capacidade
+É mais fácil você dar acesso a uma calculadora do que pedir para o modelo fazer uma conta sem uma calculadora. Ferramentas de tradução também ajudam o modelo. Interpretador de código são bons mas tem que tomar cuidado com execução de malware. Ferramentas melhoram mais que ajustes finos e prompting.
+
+### Ações de escrita
+Seria permitir que a IA faça alterações para executar uma tarefa. IA fazendo alteração é muito perigoso. 
+
+### Planejamento
+Seria o objetivo e as restrições para alcançar esse objetivo. 
+
+### Visão geral do planejamento
+Planejamento e execução pode estar no mesmo prompt. Planos com etapas invalidas devem ser descartados. Da mesma forma planos com muitas etapas devem ser descartados. 
+
+Se um plano tem planejador, avaliador e executor você tem um plano multiagente. Se quiser rapidez faça em paralelo mas ficará mais caro. Se uma consulta é irrelevante o agente deve saber responder que não irá executar para evitar disperdicio.
+
+As vezes é interessante o agente gerar um código e um ser humano executar ele porque evita fazer coisas erradas automaticamente. Para um agente resolver uma tarefa ele precisa:
+
+1. Gerar um plano
+2. Reflexão e correção de erros
+3. Executar
+4. Reflexão e correção de erros
+
+### Modelos de fundação como planejadores
+LLMs são planejadores ruins. Não sabemos se porque não sabemos utilizar eles ou porque são ruins mesmo. Se gerar um caminho ruim temos que voltar para o caminho anterior e gerar outro caminho. As LLMs não são boas nisso segundo algumas pessoas. As se eles utilizarem um planejador eles melhoram consideravelmente. 
+
+### Geração do plano
+Engenharia de prompt é o jeito mais simples de transformar um modelo num gerador de planos. Algumas tecnicas podem melhorar o planejamento:
+- Prompt com mais exemplos
+- Descrições completas das ferramentas
+- Reescreva funções para ficarem mais simples
+- Ajuste fino
+
+Na chamada de função, o modelo consegue chamar uma função. Funciona assim:
+- Cria um inventário de ferramentas
+- Quais ferramentas o agente pode usar
+
+Na granularidade do planejamento quanto mais detalhado mais facil de executar só que é mais dificil de gerar. Uma linguagem mais natural ajuda o modelo a se proteger de atualizações nas funções utilizadas. 
+
+Em planos complexos temos vários fluxos de controle como:
+- Sequencial
+- Paralelo
+- Instrução if
+- Loop for
+
+Execução em paralelo pode reduzir a latencia das requisições.
+
+### Reflexão e correção de erros
+Muito util durante o processamento de uma tarefa:
+- Avaliar viabilidade da solicitação
+- Avaliar se plano inicial faz sentido
+- Avaliar se está correto apos cada etapa
+- Depois de tudo feito validar se tarefa foi concluida
+
+Você pode fazer um agente fazer a tarefa enquanto outro agente avalia se está correto. Se o agente não conseguir corrigir ou fazer uma tarefa você pode falar para ele refletir porque ele não conseguiu para melhorar. 
+
+### Seleção de ferramentas
+É importante escolher as ferramentas certas. Um guia seria:
+- Comparação entre ferramentas
+- Verificar quanto um agente piora sem uma ferramenta
+- Ferramentas que faz o agente cometer erros
+- Ver as mais usadas e as menos usadas
+
+Se duas ferramentas são muito usadas podem ser combinadas para gerar uma nova ferramenta. 
+
+### Modos de falha do agente e avaliação
+A avaliação tem como objetivo detectar falhas. Quanto mais complexa a tarefa maior a chance de falha. 
+
+### Falhas no planejamento
+Alguns erros no planejamento:
+- Ferramenta inválida
+- Parametros invalidos
+- Valores dos parametros invalidos
+- Falha no objetivo
+- Tempo muito demorado para concluir o objetivo
+- Erro no entendimento de concluido
+
+Metricas que podem ser calculadas:
+
+1. De todos planos gerados, quantos são validos?
+2. Quantos planos precisa gerar para gerar um plano valido?
+3. Quantas chamadas a ferramentas são validas?
+4. Frequencia de chamadas invalidas
+5. Frequencia de parametros invalidos
+6. Frequencia de valores incorretos
+
+### Falhas nas ferramentas
+Usou a ferramenta mas a resposta foi errada. Não tem acesso a ferramenta para pegar dados. 
+
+### Eficiencia
+Pode gerar um plano valido mas ineficiente. Para validar o plano:
+- Quantidade de etapas
+- Custo 
+- Tempo de cada ação
+
+### Memoria
+IA precisa de memoria para armazenar varias coisas. Possui três mecanismos basicos:
+- Conhecimento interno
+- Memoria de curto prazo
+- Memoria de longo prazo
+
+É bem parecido com o cerebro humano. Alguns beneficios de uma IA com memoria:
+- Gerenciar o excesso de informações numa sessão
+- Persistir informações entre sessões
+- Aumentar a consistência de um modelo
+- Manter integridade estrtural dos dados
+
+Tem que saber gerenciar a memoria de curto prazo para manter somente o importante. O FIFO é o melhor de ser utilizado. Remover redundancia também ajuda no controle de memoria. Resumo da conversa pode ajudar também. 
+
+### Resumo
+RAG e Agentes são um dos temas que mais chamam a atenção dos leitores. RAG é muito importante para a IA. O sucesso do RAG depende do recuperador. O Agente seria um RAG direcionado por ferramentas para concluir uma tarefa. Utilizar ferramentas deixa os agentes vulneraveis a riscos de segurança. RAG e Agentes são um tipo de prompt pois não alteram o modelo.
+
+## Capitulo 7 - Ajuste fino
+
+
+
 
 
 
