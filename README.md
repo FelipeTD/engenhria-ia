@@ -1091,7 +1091,110 @@ Tem que saber gerenciar a memoria de curto prazo para manter somente o important
 RAG e Agentes são um dos temas que mais chamam a atenção dos leitores. RAG é muito importante para a IA. O sucesso do RAG depende do recuperador. O Agente seria um RAG direcionado por ferramentas para concluir uma tarefa. Utilizar ferramentas deixa os agentes vulneraveis a riscos de segurança. RAG e Agentes são um tipo de prompt pois não alteram o modelo.
 
 ## Capitulo 7 - Ajuste fino
+Fazer um modelo entender melhor como executar uma tarefa. Utilizado bastante para gerar saídas especificas. O capítulo vai focar em quando usar RAG e quando usar ajuste fino. Ajuste fino precisa de muita memoria. Enfase em tecnicas baseadas em adaptadores. Ajuste fino precisa entender de ML. 
 
+### Visão geral do ajuste fino
+Ajuste fino é a aplicação de aprendizado por transferência. Melhora a eficiencia da amostragem.
+
+Qualquer treinamento feito depois do pré-treinamento é um ajuste fino. Ajuste fino autosupervisionado é conhecido como pré-treinamento continuo. 
+
+Podemos ajustar um modelo para atender melhor a humanos. Quanto mais refinado melhor será um modelo para uma tarefa.
+
+### Quando fazer o ajuste fino
+Utilize quando não conseguir resolver com prompting. 
+
+### Razões para realizar o ajuste fino
+Melhorar a saída de um modelo. Quando não da uma resposta boa para uma pergunta especifica. Modelos menores são mais fáceis de serem ajustados. Fazer o ajuste num modelo pequeno para depois fazer no modelo grande é chamado de destilação. 
+
+### Razões para não realizar o ajuste fino
+Quando você consegue resolver com outras tecnicas. Se for um modelo para varias tarefas, o ajuste fino pode influenciar negativamente em outras tarefas. Não utilize o ajuste fino como primeira opção. Tem que ficar de olho se o seu modelo ajustado ainda é melhor que o modelo padrão atualizado. Utilize sempre o prompting primeiro antes do ajuste fino.
+
+O prompting fornece dados para caso seja necessário um ajuste fino. Ajuste fino não tem limite de contexto. 
+
+### Ajuste fino e RAG
+RAG ajuda na falta de informação. Ajuste fino pode piorar o desempenho para outras tarefas. Ajuste fino ajuda em problemas comportamentais. 
+
+Ajuste fino é para forma, RAG é para fatos. Sempre comece pelo RAG antes de ir para o ajuste fino. 
+
+Precisa de uma pipeline de avaliação para entender o que usar e quanto está melhorando ou piorando:
+
+1. Comece usando prompt
+2. Adicione exemplos no prompt
+3. Utilize RAG
+4. Se continuar falhando por falta de informação utilize RAG avançado.
+5. Se a resposta for mal formatada utilize ajuste fino
+6. Combine RAG e ajuste fino
+
+### Gargalos de memoria
+Ajuste fino consome muita memoria. Conceitos sobre memoria:
+
+1. A memoria para o ajuste fino é maior que a necessária para inferencia
+2. O número de parametros é o que mais influencia
+3. Menos parametros é menos memoria consumida
+4. Quantização é converter um modelo de mais bits para menos bits
+5. Inferencia é feita com o menor numero possivel de bits
+6. É mais dificil treinar um modelo de baixa precisão
+
+### Retropropagação e parametros treinaveis
+É uma propagação para frente e outra para tras. E parametros treinaveis são parametros que mudam o valor. Propagação para tras funciona assim:
+
+1. Comparar saída esperada da saída que veio. Se estiver errado tem que mudar os parametros.
+2. Gradiente é quanto cada parametro influencia para o erro. Faça o calculo
+3. Mude os parametros de acordo com o gradiente
+
+### Calculo de memoria
+Precisamos saber quanto de memoria um modelo precisa para conseguir executar ele.
+
+### Memoria necessaria para a inferencia
+Cresce linearmente. 20% dos pesos do modelo. 
+
+### Memoria necessaria para o treinamento
+Memoria treinamento = pesos do modelo + ativações + gradientes + estados do otimizador. Você pode não armazenar as ativações e calcular quando necessário. É chamado de ponto de verificação de gradiente ou recalculo de ativação. 
+
+### Representações numericas
+Representado por numeros de ponto flutuante. FP com padrão IEEE. F32 utiliza 32 bits (4 bytes) precisão simples. FP64 utiliza 64 bits (8 bytes) precisão dupla. FP16 usa 16 bits (2 bytes) meia precisão. FP64 mais utilizado no pandas. FP16 e FP32 são os mais utilizados para IA. INT também está começando a ser utilizado. O formato é dividido em 1 bit para o sinal do numero e o restante para intervalo e precisão.
+
+A precisão é importante porque quanto menor a precisão mais erros podem ser gerados. 
+
+### Quantização
+É a redução da precisão para ocupar menos espaço. Precisa definir o que irá quantizar e quando. 
+
+### Quantização de inferência
+Existe um limite para até onde pode ir. O máximo é 1 bit. Reduz a quantidade de memoria e melhora a velocidade de computação. Uma desvantagem é a mudança de valor que ao somar pode gerar uma grande mudança. Isso é uma area de estudo. 
+
+### Quantização no treinamento
+Não é comum mas tem dois objetivos:
+
+1. Modelo com bom desempenho e baixa precisão na inferencia. 
+2. Reduzir tempo e custo do treinamento
+
+Treinamento com precisão reduzida é mais dificil. Geralmente é feito com precisão alta e precisão baixa para comparar depois. Um modelo pode ser treinado com maior precisão e ajustado com menor precisão. 
+
+### Tecnicas de ajuste fino
+Não conseguimos fazer um ajuste fino com precisão muito alta porque é muita memoria. A combinação de modelos é uma tecnica de ajuste fino.
+
+### Ajuste fino eficiente dos parametros
+Chamada de ajuste fino total. Para um modelo normal seria necessário 56GBs de memoria o que não é normal num computador normal. 
+
+O conceito do ajuste fino total é utilizar todos os parametros. As pessoas utilizam o ajuste fino parcial que seriam somente alguns parametros. Ele é ineficiente em termo de parametros. Precisa de no minimo 25% dos parametros para melhorar alguma coisa. Também tem como adicionar parametros adicionais para melhorar o desempenho. 
+
+Adicionar parametros adicionais aumenta a latencia do modelo. 
+
+### Tecnicas de PEFT
+Divide em dois grupos. Baseado em adaptadores e em soft prompts. Quando adiciona um parametro novo é o adaptadores também chamado de métodos aditivos. 
+
+O soft prompt modifica a entrada introduzindo tokens treinaveis especiais. São embeddings. São ajustaveis. São menos comuns mas tem muita gente interessada por ser mais simples que o ajuste fino. 
+
+### LoRA
+Incorpora parametros adicionais sem gerar latencia. Ele funde modulos com as camadas originais. Utiliza 0,0027% dos parametros utilizados num ajuste fino. 
+
+Porque o LoRA funciona? Quanto melhor for treinado um modelo mais fácil é de ajustar com um pequeno numero de parametros. 
+
+Porque não usar o LoRA no pre-treinamento? Funciona melhor com escalas menores. Talvez seja possivel futuramente utilizar para escalas maiores.
+
+Configurações do LoRA
+
+Parei na página 330
 
 
 
