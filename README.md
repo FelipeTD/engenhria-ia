@@ -1192,9 +1192,131 @@ Porque o LoRA funciona? Quanto melhor for treinado um modelo mais fácil é de a
 
 Porque não usar o LoRA no pre-treinamento? Funciona melhor com escalas menores. Talvez seja possivel futuramente utilizar para escalas maiores.
 
-Configurações do LoRA
+Configurações do LoRA precisam de matrizes de peso e rank de fatoração. São quatro pesos consulta, chave, valor, projeção de saídas. As de consulta e valor são as que geram o melhor resultado.
 
-Parei na página 330
+Servindo adaptadores de LoRA existem duas maneiras:
+
+1. Fundir pesos 
+2. Manter pesos separados ao servir.
+
+O primeiro é para somente 1 LoRA e o segundo é para vários LoRA. O segundo reduz o armazenamento necessário. A opção 2 também faz a alternancia de tarefas ser mais rapida. 
+
+A desvantagem do LoRA é não ter um desempenho tão bom quanto o ajuste fino. Mais dificil de implementar. 
+
+LoRA quantizado é armazenar em 4 bits mas quando for usar transformar em 16 bits. Também utilizada otimizadores de paginação quando fica sem memoria. A desvantagem é que a quantização NF4 é cara.
+
+### Fusão de modelos e ajuste fino multitarefa
+Mais flexivel que o ajuste fino. Dois modelos que respondem 60% combinados podem responder 80% das perguntas. Se não quiser usar a fusão de modelos você tem que seguir um desses caminhos:
+
+1. Ajuste fino simultaneo
+2. Ajuste fino sequencial
+
+O ajuste fino pode ser feito por tarefa em paralelo. Quando temos modelos separados, eles aprendem coisas diferentes e depois podemos juntar eles para pegar o que cada um aprender e gerar um modelo novo. 
+
+Muitas tecnicas são experimentais e podem não existir no futuro. Será focado a soma, empilhamento e concatenação. 
+
+### Soma
+Junta dois modelos para gerar um novo. Tem a combinação linear e a interpolação linear esferica. 
+
+Na combinação linear é incluido a media simples e a media ponderada. Funciona muito bem. Você também pode remover partes para retirar funções como reconhecimento de face e evitar problemas. É interessante alinhar os modelos antes do calculo da media.
+
+SLERP ou interpolação linear esferica é quando você descobre um valor desconhecido baseado num valor conhecido. Pode somar somente dois vetores por vez. Se precisar de um terceiro tem que fazer sequencial.
+
+Poda de parametros redundantes especificos da tarefa é quando parametros são redundantes e tem que ser redefinidos. Quanto mais modelos somados mais importante é a poda.
+
+### Empilhamento de camadas
+Também chamada de passthrough ou frankenmerging. Depois de juntos precisa de um ajuste fino. Utilizado para mergear modelos especialistas. 
+
+Se você tem um modelo de 40GB e comprou uma maquina nova de 80GB você pode reutilizar o modelo de 40GB ao invés de treinar um modelo do zero. 
+
+### Concatenação
+Não é recomendada pois deixa o modelo mais lento pois adiciona mais parametros no modelo novo. 
+
+### Táticas de ajuste fino
+Vamos falar sobre as taticas de ajuste fino
+
+### Frameworks de ajuste fino e modelos base
+São três fases, escolher um modelo base, método de ajuste e um framework.
+
+Modelos base tem que focar no tamanho, licenças e desempenho. Você pode seguir a avaliação por progressão ou destilação.
+
+Na progressão vai ter os seguintes passos:
+
+1. Teste em modelos mais baratos
+2. Teste em modelos intermediarios
+3. Teste nos melhores modelos
+4. Rodada final para comparar desempenho e preço
+
+Na destilação são os seguintes passos:
+
+1. Dataset pequeno e modelo robusto
+2. Usar modelo ajustado para gerar dados de treinamento
+3. Usar o novo dataset para treinar modelos mais baratos
+
+Métodos de ajsute fino começam pelo LoRA para depois ir para o ajuste fino. Volume de dados define o tipo de ajuste fino. 
+
+Frameworks de ajuste fino é o jeito mais fácil de realizar um ajuste fino. A restrição é ficar restrito aos modelos que a API suporta. Boa para quem busca algo rapido e facil e frustante para quem busca personalização. 
+
+### Hiperparametros de ajuste fino
+Alguns importantes são citados a seguir:
+
+1. Taxa de aprendizado
+2. Tamanho do lote
+3. Número de epocas
+4. Peso da perda com o prompt
+
+### Resumo
+Capitulo mais dificil de escrever além do capitulo de avaliação. Muitos temas como aprendizado por transferencia, fatoração de baixo rank, fusão de modelos, calculo de memoria e ajuste de hiperparametros. O contexto é complexo. Temos que entender quando temos que fazer um ajuste fino e quando não temos que fazer. Quando é melhor usar RAG. Tem uma briga por processamento e memoria disponivel para fazer o ajuste fino. A fusão de modelos tenta ajudar nesse aspecto. 
+
+## Capitulo 8 - Engenharia de dataset
+A qualidade do modelo depende da qualidade dos dados de treinamento. Empresas estão focando nos dados já que não podem treinar um modelo do zero. Os dados passaram de algo secundario para algo primordial. É mais confuso que a area de modelos. Quais dados precisamos, qual a quantidade, o que são dados de alta qualidade. As respostas não seguem um padrão linear. Existem melhores praticas.
+
+Existe a IA centrada nos modelos que visa melhorar os modelos e a IA centrada em dados que visa melhorar os dados. Para melhorar temos que focar nos dois.
+
+### Curadoria de dados
+Erros nos dados podem fazer o modelo desperdiçar recursos. O responsavel pela curadoria pode ser uma pessoa que já trabalha com o modelo ou alguém especializado. 
+
+Dados de treinamento tem que mostrar o que você espera que o seu modelo faça. O modelo tem que entender dois exemplos:
+
+- Cadeia de pensamento
+- Uso de ferramentas
+
+Os dados que estão sendo feitos curadoria tem que levar em consideração que o modelo será utilizado como se fosse uma conversa onde podem ser adicionados mais detalhes para a execução da proxima etapa. Tarefas com etapa unica são mais simples de serem feitos. 
+
+A curadoria tem que adicionar dados bons e remover dados ruins para o modelo ficar cada vez melhor. Um exemplo é quando o modelo responde mas da uma sugestão de melhoria sem ter sido pedido. A curadoria segue 3 criterios
+- Qualidade
+- Cobertura
+- Quantidade 
+
+### Qualidade dos dados
+Quantidade pequena de dados com qualidade supera muitos dados de qualidade ruim. Dados gerados por humanos tem mais erros que dados gerados por IA. Um dados é de qualidade quando ajuda a fazer o trabalho de forma eficiente e confiavel. Ele apresenta 6 caracteristicas:
+
+1. Relevancia
+2. Alinhado a tarefa
+3. Consistencia
+4. Formatação correta
+5. Unicidade
+6. Conformidade
+
+### Cobertura de dados
+Exige uma diversidade de dados. A diversidade pode alterar de acordo com o que você precisa do modelo. Dados de matematica e codigo são melhores para melhorar os modelos do que dados em linguagem natural. Mesmo assim é importante fazer um mix de dados para o treinamento.
+
+### Quantidade de dados
+É a mesma coisa que perguntar quanto dinheiro precisamos. Três fatores influenciam na quantidade de dados:
+
+1. Tecnicas de ajuste fino
+2. Complexidade da tarefa
+3. Desempenho do modelo base
+
+Sempre faça o teste de melhoria com poucos dados antes de utilizar muitos dados. Na maioria dos casos a melhoria é percebida com 50 a 100 exemplos.
+
+Realizar o teste aumentando o tamanho dos dados pode ser uma forma de conseguir verificar qual o tamanho que você precisa. Faça uma relação entre a quantidade de dados que está sendo aumentada com a melhoria que é observada.
+
+A diversidade também é importante. A diversidade pode ser vista em tipos de tarefas, tópicos e formatos de saída. Tem que levar em consideração o orçamento para ver a quantidade de dados que podemos ter.
+
+### Aquisição e anotação de dados
+
+Parei na pagina 362
 
 
 
