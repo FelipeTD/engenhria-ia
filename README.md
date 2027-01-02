@@ -1315,8 +1315,96 @@ Realizar o teste aumentando o tamanho dos dados pode ser uma forma de conseguir 
 A diversidade também é importante. A diversidade pode ser vista em tipos de tarefas, tópicos e formatos de saída. Tem que levar em consideração o orçamento para ver a quantidade de dados que podemos ter.
 
 ### Aquisição e anotação de dados
+Tem vários requisitos para serem atigindos ao ser adquirir os dados. A lógica é conseguir a maior quantidade de dados com qualidade dentro do orçamento e sem interferir na privacidade do usuário. Os melhores dados que podemos ter são os dados que a propria aplicação gera.
 
-Parei na pagina 362
+A etapa de validação dos dados é a mais chata e demorada. Nunca confie em dados publicos. Existem vários lugares onde você consegue pegar dados publicos.
+
+A parte mais dificil é dizer se uma resposta é boa ou ruim pois tem muitas variaveis para serem analisadas. 
+
+### Aumento e sintese dos dados
+São duas formas de gerar novos dados a partir de dados existentes. Criar dados já existe desde quando geramos dados falsos para realizar testes. Esses dados sinteticos não substituem os dados reais. A melhor forma é utilizar os dois.
+
+### Por que usar a sintese de dados
+- Para aumentar a quantidade de dados
+- Para aumentar a cobertura dos dados
+- Para aumentar a qualidade dos dados
+- Para diminuir as preocupações com a privacidade
+- Para destilar modelos
+
+### Tecnicas tradicionais de sintese de dados
+Já era muito utilizada em testes, jogos e robotica. 
+
+### Sintese de dados baseada em regras
+Templates predefinidos. Também tem como pegar uma imagem que já existe e mexer nela para gerar uma nova imagem. Pode substituir uma palavra numa frase por outra semelhante. Utilizando pertubação você pode alterar a resposta fazendo o modelo errar. Dados pertubados podem ser utilizados para melhorar o modelo. 
+
+### Simulação
+Cenários perigosos de serem testados podem ser simulados para evitar problemas. Mesmo assim, simulações são simplificações do mundo real. Simulações são boas para serem utilizadas em casos raros para entender o que aconteceu. A IA só decolou quando aprendeu a gerar dados realistas.
+
+### Sintese de dados alimentada por IA
+A IA consegue gerar dados infinitos igual humanos também conseguem. A IA pode simular humanos. IA negociando entre si pode ser util para entender quais são as melhores maneiras de negociar. IA é comum para traduzir dados de uma linguagem comum para uma linguagem pouco utilizada. Isso inclui linguagem de programação.
+
+### Sintese de dados de instrução
+Pode usar a IA para gerar perguntas e humanos responderem, ou gerar respostas e os humanos validarem as perguntas ou ambas. 
+
+Quanto mais longa a resposta maior a chance da IA alucinar. É utilizado a instrução reversa para resolver esse problema:
+
+1. Comece com poucos exemplos
+2. Use um modelo fraco para gerar instruções de alta qualidade
+3. Faça o ajuste fino
+4. Repita até conseguir o desempenho que quer
+
+### Verificação de dados
+A avaliação é feita com juizes de IA e exatidão funcional. Você pode excluir dados que não fazem sentido por exemplo:
+- Exemplos repetitivos
+- Respostas longas ou curtas demais
+- Mesma instrução com resposta diferente
+- Saídas que repetem a entrada
+
+### Limitações dos dados gerados por IA
+As 4 maiores limitações dos dados gerados por IA são:
+
+1. Diferença na qualidade
+2. Limitações da imitação
+3. Potencial colapso do modelo
+4. Geração de dados por IA oculta sua linhagem
+
+### Destilação de modelos
+Modelo pequeno imita um modelo maior. Utilizado para implantação por ser menor e tem quase o mesmo desempenho. Nem todos os modelos podem ser destilados por causa de licenças. As vezes o modelo aluno pode superar o modelo professor em várias tarefas. 
+
+### Processamento de dados
+- Execute na ordem que economizar mais tempo e recurso.
+- Faça execuções de teste antes de aplicar
+- Evite alterar dados diretamente no local
+
+### Inspecione os dados
+Levante o maximo de informações sobre os dados antes de utilizar eles. GPT-4 gera respostas mais longas. Observar os dados por 15 minutos evita muita dor de cabeça futura. 
+
+### Desduplique os dados
+Isso evita vieses nas respostas. Duplicar 0,1% dos dados faz com que um desempenho de 800 milhões de parametros caia para 400 milhões. Formas de duplicação:
+- Total do documento
+- Internas no documento
+- Entre documentos
+
+Formas concretas de deduplicar:
+- Comparação pareada
+- Hashing
+- Redução de dimensionalidade
+
+### Limpe e filtre dados
+Remova tokens de formatação estranhos. Remova dados sigilosos. Remova dados de baixa qualidade. Faça a inspeção manual. Filtre os dados mais uteis. Utilize a amostragem por importancia. 
+
+### Formate os dados
+Tem que colocar no formato esperado pelo modelo. Cada modelo tem um formato esperado. Se não fizer podem ocorrer bugs estranhos. 
+
+### Resumo
+O processo é complexo mas os principios são simples. Como pegar dados é uma tarefa importante, pessoas dedicadas ao assunto são necessárias. O tipo de dado depende da fase de treinamento. Qualquer fase precisa seguir 3 criterios: qualidade, cobertura e quantidade. Qualidade é tão importante quanto quantidade. A diversidade dos dados também é importante. Avaliar dados gerados por IA é tão complexo quanto avaliar dados gerados por humanos. Várias etapas da criação de um dataset não são faceis de automatizar. A criatividade é muito necessária para resolver esse problema. 
+
+## Capitulo 9 - Otimização da inferencia
+Uma coisa que nunca vai sumir em modelos é que vamos sempre buscar torna-los mais baratos, melhores e mais rapidos. O tempo é muito importante num modelo. Inferencia pode ser realizar no modelo, no hardware e no serviço. Otimização de inferencia envolve várias areas. Uma coisa influencia na outra em relação as 3 coisas que queremos melhorar. 
+
+### Entendendo a otimização da inferência
+
+Parei na pagina 390
 
 
 
